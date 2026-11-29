@@ -1,0 +1,27 @@
+# IT-PRESENTS – Webseite + CRM
+
+Next.js 16 · Tailwind 4 · Drizzle/Postgres (Supabase) · Vercel. Individuelle Software und Apps für Schweizer KMU, alle Branchen.
+
+## Start
+```
+npm install
+cp .env.example .env.local   # Werte eintragen
+npm run dev                  # http://localhost:3000
+```
+
+## Inhalte pflegen
+- Branchen: `src/lib/branchen.ts` (jede Branche = SEO-Seite `/branchen/<slug>` und CRM-Segment)
+- Google-Suchbegriff je Branche für den CRM-Import: `GOOGLE_SUCHE` in `src/lib/crm.ts`
+- Lösungen: `src/lib/loesungen.ts` · Apps: `src/app/(site)/apps/page.tsx`
+- Firmendaten, Kontakt, Social: `src/lib/site.ts` (Platzhalter in `[...]` ersetzen – `SITE.ort` steht auch im Fuss der Kampagnen-Mails)
+
+## CRM (`/admin`) – nach dem Vorbild Bau-XaaS
+1. `db/001-crm.sql` einmal im Supabase SQL Editor ausführen.
+2. In Vercel setzen: `DATABASE_URL`, `ADMIN_PASSWORT`, `ADMIN_SESSION_SECRET` (≥ 32 Zeichen), optional `GOOGLE_PLACES_API_KEY`, `RESEND_API_KEY`, `ANFRAGE_EMPFAENGER`, für Kampagnen `RESEND_KAMPAGNEN_API_KEY`, `KAMPAGNEN_ABSENDER`, `ABMELDE_SECRET`, `CRON_SECRET`.
+3. Bereiche: Übersicht · Anfragen (Konfigurator) · Leads (Firmen, Personen, Notizen, E-Mails von Webseiten holen) · Import (Google Places je Branche + Ort) · Kampagnen (Erstmail + Erinnerung, Tageslimit, Sperrliste, Abmeldelink, Cron werktags 07:30 UTC via `vercel.json`).
+
+Pipeline: neu → kontaktiert → nachfassen → Mockup angefragt → Mockup geliefert → Analyse → Projekt → Partner (Betrieb) / kein Interesse.
+Jede Anfrage von `/loesung-finden` legt Firma + Person + Anfrage an (gleiche E-Mail oder gleicher Firmenname → bestehende Firma), mit Herkunft (utm, LinkedIn, Suche, KI-Suche).
+
+## SEO
+Sitemap, robots.txt, llms.txt, Canonicals, Open Graph, JSON-LD (ProfessionalService, Service, FAQPage, BreadcrumbList, Person).

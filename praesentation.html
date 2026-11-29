@@ -1,0 +1,316 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IT-PRESENTS – Firmenpräsentation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"><style>
+:root {
+  --navy: #0C1650;
+  --navy2: #16246E;
+  --paper: #F4F6FA;
+  --white: #FBFCFE;
+  --cyan: #19C3DA;
+  --teal: #0A6E80;
+  --steel: #B4C2CC;
+  --ink: #3D4A63;
+  --mist: #C3D2EE;
+}
+body { font-family: 'Inter', Arial, sans-serif; color: var(--navy); }
+section { padding: 128px; background: var(--paper); display: flex; flex-direction: column; counter-increment: page; }
+section.dark { background: var(--navy); color: var(--white); }
+section.accent { background: var(--cyan); color: var(--navy); }
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; margin: 0; }
+h1 { font-size: 120px; font-weight: 700; line-height: 1.0; letter-spacing: -2px; }
+h2 { font-size: 72px; font-weight: 700; line-height: 1.08; letter-spacing: -1px; }
+h3 { font-size: 36px; font-weight: 600; line-height: 1.15; }
+p { margin: 0; font-size: 32px; line-height: 1.4; }
+.eyebrow { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 26px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--teal); margin-bottom: 24px; }
+.dark .eyebrow { color: var(--cyan); }
+.lead { font-size: 36px; color: var(--ink); max-width: 1400px; }
+.dark .lead { color: var(--mist); }
+.small { font-size: 26px; color: var(--ink); line-height: 1.4; }
+.dark .small { color: var(--mist); }
+.spacer { flex: 1; }
+
+/* footer */
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; font-size: 24px; color: var(--ink); }
+.dark .foot { color: var(--mist); }
+section.withfoot { padding: 128px 128px 160px; }
+
+/* cards */
+.cards { display: grid; gap: 32px; margin-top: 56px; }
+.c2 { grid-template-columns: 1fr 1fr; }
+.c3 { grid-template-columns: 1fr 1fr 1fr; }
+.c4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.card { background: var(--white); border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 2px 0 #DDE3EC; }
+.dark .card { background: var(--navy2); box-shadow: none; }
+.card .num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 26px; font-weight: 700; color: var(--teal); }
+.dark .card .num { color: var(--cyan); }
+.card .txt { font-size: 26px; color: var(--ink); line-height: 1.4; }
+.dark .card .txt { color: var(--mist); }
+.card x-icon { width: 56px; height: 56px; color: var(--teal); }
+.dark .card x-icon { color: var(--cyan); }
+.card.hi { background: var(--navy); }
+.card.hi h3 { color: var(--white); }
+.card.hi .txt { color: var(--mist); }
+.card.hi .num { color: var(--cyan); }
+
+/* cover */
+.cover-wrap { display: flex; flex-direction: row; align-items: center; gap: 96px; flex: 1; }
+.cover-text { flex: 1; display: flex; flex-direction: column; gap: 40px; }
+.cover-logo { width: 600px; height: 600px; object-fit: contain; border-radius: 24px; }
+.tag { font-size: 28px; color: var(--cyan); font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 600; }
+
+/* process */
+.steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; margin-top: 64px; }
+.step { display: flex; flex-direction: column; gap: 16px; border-top: 6px solid var(--steel); padding-top: 28px; }
+.step.go { border-top-color: var(--cyan); }
+.step .num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 56px; font-weight: 700; color: var(--teal); line-height: 1; }
+.step h3 { font-size: 30px; }
+.step .txt { font-size: 24px; color: var(--ink); line-height: 1.4; }
+.phase { display: grid; grid-template-columns: 2fr 4fr; gap: 20px; margin-top: 28px; }
+.phase p { font-size: 24px; font-weight: 600; padding: 12px 20px; border-radius: 10px; }
+.ph1 { background: #DDF6FA; color: var(--teal); }
+.ph2 { background: var(--navy); color: var(--white); }
+
+/* configurator mock */
+.browser { margin-top: 40px; background: var(--white); border-radius: 20px; overflow: hidden; box-shadow: 0 8px 32px #0C165022; display: flex; flex-direction: column; }
+.bar { background: #E3E8F0; padding: 14px 24px; display: flex; gap: 12px; align-items: center; }
+.dot { width: 16px; height: 16px; border-radius: 8px; background: var(--steel); }
+.url { margin-left: 16px; background: var(--white); border-radius: 8px; padding: 4px 20px; font-size: 24px; color: var(--ink); }
+.cfg { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; padding: 40px 48px 48px; }
+.cfg-col { display: flex; flex-direction: column; gap: 14px; }
+.cfg-col .lbl { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 26px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.opt { font-size: 24px; padding: 12px 20px; border-radius: 10px; border: 2px solid #D5DCE6; color: var(--ink); }
+.opt.on { border-color: var(--cyan); background: #E6F9FC; color: var(--navy); font-weight: 600; }
+.cta { font-size: 26px; font-weight: 600; padding: 18px 28px; border-radius: 12px; background: var(--navy); color: var(--white); text-align: center; margin-top: 8px; }
+
+/* pricing */
+.price { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 48px; font-weight: 700; color: var(--navy); }
+.card.hi .price { color: var(--white); }
+.card ul { margin: 0; padding-left: 28px; font-size: 26px; color: var(--ink); line-height: 1.5; }
+.card.hi ul { color: var(--mist); }
+
+/* industries */
+.ind { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 48px; }
+.ind p { font-size: 28px; font-weight: 600; padding: 24px 28px; background: var(--navy2); color: var(--white); border-radius: 14px; }
+.proof { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 40px; }
+.proof .card { background: var(--white); }
+.proof .card h3 { color: var(--navy); }
+.proof .card .txt { color: var(--ink); }
+
+/* metrics table */
+table { font-size: 28px; color: var(--navy); width: 100%; margin-top: 48px; }
+th { text-align: left; }
+
+/* split */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 48px; }
+.col { display: flex; flex-direction: column; gap: 22px; }
+.row { display: flex; gap: 20px; align-items: flex-start; }
+.row x-icon { width: 40px; height: 40px; color: var(--teal); flex-shrink: 0; margin-top: 4px; }
+.row p { font-size: 28px; color: var(--ink); }
+.row b { color: var(--navy); }
+
+/* crm flow */
+.flow { display: flex; align-items: stretch; gap: 0; margin-top: 56px; }
+.node { flex: 1; background: var(--navy2); border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 12px; }
+.node h3 { font-size: 32px; color: var(--white); }
+.node .txt { font-size: 24px; color: var(--mist); line-height: 1.4; }
+.node.core { background: var(--cyan); }
+.node.core h3 { color: var(--navy); }
+.node.core .txt { color: var(--navy); }
+.flow x-connector { width: 64px; color: var(--cyan); border-width: 4px; align-self: center; }
+.pipe { display: flex; gap: 12px; margin-top: 40px; flex-wrap: wrap; }
+.pipe p { font-size: 24px; padding: 10px 22px; border-radius: 30px; border: 2px solid var(--cyan); color: var(--white); }
+
+/* closing */
+.big { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 96px; font-weight: 700; line-height: 1.05; letter-spacing: -2px; }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.card, .step, .node, .ind p { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 90ms); }
+html{background:#2a3350}body{margin:0;padding:24px 0}section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;margin:0 auto 24px;zoom:.5}aside{display:none}x-icon,x-connector{display:none}@media(min-width:1940px){section{zoom:1}}
+</style></head><body>
+<section id="cover" class="dark" data-transition="fade">
+<div class="cover-wrap">
+<div class="cover-text">
+<p class="eyebrow">IT-Entwicklung &amp; Beratung für KMU</p>
+<h1>Individuelle Lösungen. Messbar besser.</h1>
+<p class="lead">Wir verstehen Ihre Branche, entwickeln Ihre Software und begleiten Sie mit sauberem Requirements Engineering, Service Management und klaren Kennzahlen.</p>
+<p class="tag">Vom Mockup in Tagen zur Plattform, die mitwächst.</p>
+</div>
+<img class="cover-logo" src="IT-PRESENTS.png" alt="IT-PRESENTS Logo: ein Zahnrad-Kreislauf mit Pfeilen zu Mensch, Welt, Wachstum und KI">
+</div>
+<aside>Eröffnung: IT-PRESENTS ist kein Software-Shop, sondern ein Fachpartner für KMU. Kernbotschaft: schnell sichtbar (Mockup), sauber analysiert, kontinuierlich weiterentwickelt und gemessen.</aside>
+</section>
+<section id="problem" class="withfoot">
+<p class="eyebrow">Die Ausgangslage</p>
+<h2>KMU brauchen Software, die zu ihrem Betrieb passt – nicht umgekehrt.</h2>
+<div class="cards c3">
+<div class="card" style="--i:0"><x-icon name="Warning"></x-icon><h3>Standardtools passen halb</h3><p class="txt">Excel-Listen, Insellösungen und Doppelerfassung bremsen den Alltag.</p></div>
+<div class="card" style="--i:1"><x-icon name="Clock"></x-icon><h3>Grosse Projekte sind zu träge</h3><p class="txt">Lange Pflichtenhefte, hohe Fixkosten, Resultate erst nach Monaten.</p></div>
+<div class="card" style="--i:2"><x-icon name="Search"></x-icon><h3>Wirkung bleibt unklar</h3><p class="txt">Nach dem Go-live misst niemand, ob Prozesse wirklich besser laufen.</p></div>
+</div>
+<div class="foot"><span>IT-PRESENTS</span><span>Ausgangslage</span></div>
+<aside>Die drei Schmerzpunkte, die KMU kennen. Daraus leitet sich unser Modell ab: schnell, passgenau, messbar.</aside>
+</section>
+<section id="position" class="dark withfoot">
+<p class="eyebrow">Warum IT-PRESENTS</p>
+<h2>Sie arbeiten nicht mit irgendwem – sondern mit einem Fachmann.</h2>
+<div class="cards c3">
+<div class="card" style="--i:0"><x-icon name="Users"></x-icon><h3>Branchenverständnis</h3><p class="txt">Banken, Energie, Beratung, Bau und Immobilien – Abläufe aus eigener Praxis, nicht aus dem Lehrbuch.</p></div>
+<div class="card" style="--i:1"><x-icon name="Lightning"></x-icon><h3>Agentic KI-Entwicklung</h3><p class="txt">Eigene Plattformen live im Betrieb – gebaut mit KI-Agenten, Next.js, Supabase und Stripe.</p></div>
+<div class="card" style="--i:2"><x-icon name="Activity"></x-icon><h3>Service Management</h3><p class="txt">IT-Service-, Produkt- und Vendor-Management in Konzernen: SLAs, KPIs, Lifecycle.</p></div>
+</div>
+<div class="foot"><span>IT-PRESENTS</span><span>Positionierung</span></div>
+<aside>Das Alleinstellungsmerkmal: die Kombination aus Branchenwissen, KI-gestützter Entwicklung und Service Management. Hier kann Dario seinen persönlichen Werdegang einbringen.</aside>
+</section>
+<section id="werdegang" class="withfoot">
+<p class="eyebrow">Ihr Ansprechpartner</p>
+<h2>Dario Cataldo – 13 Jahre zwischen Business und Technik</h2>
+<div class="cards c4">
+<div class="card" style="--i:0"><p class="num">2013–2018</p><h3>Konzern-IT</h3><p class="txt">Microsoft, Credit Suisse, Ingram Micro, Alpiq: Systeme, Lizenzen, Betrieb, Applikationen.</p></div>
+<div class="card" style="--i:1"><p class="num">2019–2022</p><h3>Service &amp; Vendor Mgmt.</h3><p class="txt">UBS und KPMG: IT-Services und Produkte steuern, SLAs und KPIs, Lieferanten, Budgets.</p></div>
+<div class="card" style="--i:2"><p class="num">2022–2026</p><h3>Bau &amp; Digitalisierung</h3><p class="txt">Bauleitung und Digitalisierung bei Immobilien 89m2: Projekte, Kosten, digitale Abläufe.</p></div>
+<div class="card hi" style="--i:3"><p class="num">2026 –</p><h3>Business Software &amp; KI</h3><p class="txt">Business Software Consultant, Gründer Bau-XaaS: Requirements, Integration, KI-Plattformen.</p></div>
+</div>
+<div class="spacer"></div>
+<p class="small"><b>Methoden:</b> Requirements Engineering · Business-Analyse · Change- und Release-Management · Projektleitung · Workshops und Schulung</p>
+<div class="foot"><span>IT-PRESENTS</span><span>Werdegang</span></div>
+<aside>Die Brücke zwischen Fachbereich und Technik: Konzern-IT und ITSM (UBS, KPMG, Alpiq), die Praxis eines KMU im Bau, Business-Software-Einführungen beim Kunden und eigene KI-Plattformen. Darum verstehen wir, was ein KMU braucht, und können es selbst bauen und betreiben.</aside>
+</section>
+<section id="leistungen" class="withfoot">
+<p class="eyebrow">Leistungen</p>
+<h2>Vier Hebel für Ihr Unternehmen</h2>
+<div class="cards c4">
+<div class="card" style="--i:0"><x-icon name="Code"></x-icon><h3>Individuelle Software</h3><p class="txt">Portale, Apps, Fachanwendungen und Schnittstellen – genau für Ihre Prozesse.</p></div>
+<div class="card" style="--i:1"><x-icon name="Globe"></x-icon><h3>Digitale Präsenz</h3><p class="txt">Webauftritt mit SEO, Social Media und Lead-Erfassung, die Kunden bringt.</p></div>
+<div class="card" style="--i:2"><x-icon name="Chart"></x-icon><h3>Prozesse &amp; Wachstum</h3><p class="txt">Business-Analyse, CRM, Dashboards und Kennzahlen für bessere Entscheide.</p></div>
+<div class="card" style="--i:3"><x-icon name="Lightbulb"></x-icon><h3>KI &amp; Automatisierung</h3><p class="txt">KI-Agenten, die Routinearbeit übernehmen: Offerten, Auswertungen, Kundenanfragen.</p></div>
+</div>
+<div class="foot"><span>IT-PRESENTS</span><span>Leistungen</span></div>
+<aside>Die vier Bereiche entsprechen den vier Symbolen im Logo: Mensch/Software, Welt/Präsenz, Wachstum, KI.</aside>
+</section>
+<section id="weg" class="withfoot">
+<p class="eyebrow">So arbeiten wir</p>
+<h2>Vom Klick zum laufenden System</h2>
+<div class="steps">
+<div class="step go" style="--i:0"><p class="num">1</p><h3>Wählen</h3><p class="txt">Auf der Webseite Branche und Bedarf anklicken.</p></div>
+<div class="step go" style="--i:1"><p class="num">2</p><h3>Mockup</h3><p class="txt">Klickbarer Prototyp in wenigen Tagen, zum Fixpreis.</p></div>
+<div class="step" style="--i:2"><p class="num">3</p><h3>Analyse</h3><p class="txt">Requirements Engineering und Business-Analyse vor Ort.</p></div>
+<div class="step" style="--i:3"><p class="num">4</p><h3>Umsetzen</h3><p class="txt">Iterative Entwicklung, Integration in Ihre Systeme.</p></div>
+<div class="step" style="--i:4"><p class="num">5</p><h3>Betreiben</h3><p class="txt">Eigene Plattform, Service Management, Support.</p></div>
+<div class="step" style="--i:5"><p class="num">6</p><h3>Messen</h3><p class="txt">Kennzahlen prüfen, nächste Verbesserung planen.</p></div>
+</div>
+<div class="phase"><p class="ph1">Einstieg: schnell und günstig</p><p class="ph2">Partnerschaft: sauber, kontinuierlich, messbar</p></div>
+<div class="foot"><span>IT-PRESENTS</span><span>Vorgehen</span></div>
+<aside>Der Trichter: Das Mockup senkt die Einstiegshürde. Danach folgt die professionelle Arbeit – Requirements Engineering, Umsetzung, Betrieb und Messung als Kreislauf (Schritt 6 führt zurück zu 3).</aside>
+</section>
+<section id="konfigurator" class="withfoot">
+<p class="eyebrow">Webseite: Bedarfs-Konfigurator</p>
+<h2>Der Kunde wählt – wir liefern das Mockup.</h2>
+<div class="browser">
+<div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="url">it-presents.ch/loesung-finden</p></div>
+<div class="cfg">
+<div class="cfg-col"><p class="lbl">1 · Ihre Branche</p><p class="opt">Handwerk &amp; Bau</p><p class="opt on">Immobilien</p><p class="opt">Handel &amp; Gastro</p><p class="opt">Treuhand &amp; Dienstleistung</p></div>
+<div class="cfg-col"><p class="lbl">2 · Was brauchen Sie?</p><p class="opt on">Kundenportal</p><p class="opt">Offerten-Generator</p><p class="opt on">CRM &amp; Leads</p><p class="opt">KI-Assistent</p></div>
+<div class="cfg-col"><p class="lbl">3 · Ihr Mockup</p><p class="opt">Firma, Kontakt, kurze Beschreibung</p><p class="opt on">Mockup in [5] Arbeitstagen</p><p class="cta">Mockup anfordern · ab CHF [___]</p></div>
+</div>
+</div>
+<div class="foot"><span>IT-PRESENTS</span><span>Konfigurator</span></div>
+<aside>Mockup der Startseite: drei Schritte, klare Auswahl, fixer Einstiegspreis. Jede Anfrage landet automatisch als Lead im CRM, mit Branche, Bedarf und Herkunftskanal.</aside>
+</section>
+<section id="pakete" class="withfoot">
+<p class="eyebrow">Angebot</p>
+<h2>Drei Stufen, klar kalkulierbar</h2>
+<div class="cards c3">
+<div class="card" style="--i:0"><p class="num">EINSTIEG</p><h3>Mockup</h3><p class="price">CHF [___]</p><ul><li>Klickbarer Prototyp</li><li>Kurzes Bedarfsgespräch</li><li>Fixpreis, in Tagen</li></ul></div>
+<div class="card hi" style="--i:1"><p class="num">PROJEKT</p><h3>Analyse &amp; Umsetzung</h3><p class="price">nach Offerte</p><ul><li>Requirements Engineering</li><li>Business-Analyse</li><li>Iterative Entwicklung</li></ul></div>
+<div class="card" style="--i:2"><p class="num">PARTNERSCHAFT</p><h3>Plattform &amp; Service</h3><p class="price">CHF [___] / Mt.</p><ul><li>Betrieb und Support</li><li>Monatliche Kennzahlen</li><li>Laufende Weiterentwicklung</li></ul></div>
+</div>
+<div class="foot"><span>IT-PRESENTS</span><span>Angebot</span></div>
+<aside>Preise sind Platzhalter. Ziel: Das Mockup wird bei Projektauftrag angerechnet. Die Partnerschaft bringt wiederkehrenden Umsatz.</aside>
+</section>
+<section id="branchen" class="dark withfoot">
+<p class="eyebrow">Branchen</p>
+<h2>Wir kennen Ihr Geschäft.</h2>
+<div class="ind">
+<p style="--i:0">Bau &amp; Planung</p><p style="--i:1">Immobilien</p><p style="--i:2">Handwerk</p><p style="--i:3">Handel</p>
+<p style="--i:4">Gastronomie</p><p style="--i:5">Treuhand</p><p style="--i:6">Gesundheit</p><p style="--i:7">Logistik</p>
+</div>
+<div class="proof">
+<div class="card" style="--i:8"><h3>Bau-XaaS</h3><p class="txt">Plattform für Parzellen-Checks und Machbarkeit – mit CRM, Kampagnen und SEO im Betrieb.</p></div>
+<div class="card" style="--i:9"><h3>Tipbetween</h3><p class="txt">Eigene Plattform mit CRM für den Kundenaufbau – das Vorbild für unser Kundenmodell.</p></div>
+</div>
+<div class="foot"><span>IT-PRESENTS</span><span>Branchen &amp; Referenzen</span></div>
+<aside>Die eigenen Plattformen sind der Beweis: Wir bauen und betreiben solche Systeme selbst. Branchenliste nach Bedarf anpassen.</aside>
+</section>
+<section id="messen" class="withfoot">
+<p class="eyebrow">Service Management</p>
+<h2>Was wir messen, wird besser.</h2>
+<table>
+<tr><th style="width:28%">Bereich</th><th style="width:40%">Kennzahl</th><th style="width:32%">Wirkung</th></tr>
+<tr><td>Abläufe</td><td>Durchlaufzeit pro Auftrag</td><td>Schneller liefern</td></tr>
+<tr><td>Kosten</td><td>Aufwand pro Vorgang</td><td>Weniger Handarbeit</td></tr>
+<tr><td>Vertrieb</td><td>Anfragen → Kunden (Conversion)</td><td>Mehr Abschlüsse</td></tr>
+<tr><td>Qualität</td><td>Fehler und Rückfragen</td><td>Zufriedene Kunden</td></tr>
+<tr><td>Betrieb</td><td>Verfügbarkeit, Reaktionszeit</td><td>Verlässlicher Service</td></tr>
+</table>
+<div class="foot"><span>IT-PRESENTS</span><span>Messen &amp; verbessern</span></div>
+<aside>Vor dem Projekt messen wir den Ist-Zustand, danach monatlich. So sieht der Kunde schwarz auf weiss, was die Lösung bringt – und wir haben die Grundlage für die nächste Iteration.</aside>
+</section>
+<section id="webauftritt" class="withfoot">
+<p class="eyebrow">Webauftritt</p>
+<h2>Gefunden werden: SEO und Social Media</h2>
+<div class="split">
+<div class="col">
+<h3>Webseite &amp; SEO</h3>
+<div class="row"><x-icon name="Globe"></x-icon><p><b>Branchen-Landingpages</b> pro Branche und Lösung</p></div>
+<div class="row"><x-icon name="Book"></x-icon><p><b>Ratgeber-Artikel</b> zu typischen KMU-Fragen</p></div>
+<div class="row"><x-icon name="Code"></x-icon><p><b>Strukturierte Daten</b>, Sitemap, IndexNow, llms.txt für KI-Suche</p></div>
+<div class="row"><x-icon name="Lightning"></x-icon><p><b>Schnell</b> auf Next.js und Vercel</p></div>
+</div>
+<div class="col">
+<h3>Social Media</h3>
+<div class="row"><x-icon name="Users"></x-icon><p><b>LinkedIn</b> als Hauptkanal für Entscheider</p></div>
+<div class="row"><x-icon name="Star"></x-icon><p><b>Vorher/Nachher</b>-Fälle und Mockup-Einblicke</p></div>
+<div class="row"><x-icon name="Link"></x-icon><p><b>Kampagnenlinks</b> mit Herkunft je Kanal</p></div>
+<div class="row"><x-icon name="Chart"></x-icon><p><b>Trichter</b> pro Kanal: Besuch → Anfrage → Kunde</p></div>
+</div>
+</div>
+<div class="foot"><span>IT-PRESENTS</span><span>Webauftritt</span></div>
+<aside>Gleiches technisches Fundament wie Bau-XaaS: Next.js auf Vercel, JSON-LD, Sitemap, IndexNow, llms.txt, Herkunftsmessung ohne Cookies.</aside>
+</section>
+<section id="crm" class="dark withfoot">
+<p class="eyebrow">CRM im Hintergrund</p>
+<h2>Jeder Kontakt wird zum Kundenstamm.</h2>
+<div class="flow">
+<div class="node" style="--i:0"><h3>Quellen</h3><p class="txt">Konfigurator, Kontaktformular, Social-Links, Firmenimport</p></div>
+<x-connector head="end"></x-connector>
+<div class="node core" style="--i:1"><h3>CRM</h3><p class="txt">Firmen, Ansprechpersonen, Branche, Bedarf, Herkunft, Notizen</p></div>
+<x-connector head="end"></x-connector>
+<div class="node" style="--i:2"><h3>Kampagnen</h3><p class="txt">Vorlagen, Erinnerung, Tageslimit, Abmeldelink</p></div>
+<x-connector head="end"></x-connector>
+<div class="node" style="--i:3"><h3>Kunde</h3><p class="txt">Projekt, Plattform, monatliche Kennzahlen</p></div>
+</div>
+<div class="pipe"><p>neu</p><p>kontaktiert</p><p>Mockup angefragt</p><p>Mockup geliefert</p><p>Analyse</p><p>Projekt</p><p>Partner</p></div>
+<div class="foot"><span>IT-PRESENTS</span><span>CRM nach dem Modell von Bau-XaaS und Tipbetween</span></div>
+<aside>Übernahme des bewährten CRM aus Bau-XaaS/Tipbetween: Firmen-Import, Kontakte mit Werbe-Einwilligung (UWG), Kampagnen mit Erstmail plus Erinnerung, Herkunftsmessung. Pipeline-Status an das Mockup-Modell angepasst.</aside>
+</section>
+<section id="strategie" class="withfoot">
+<p class="eyebrow">Markteintritt</p>
+<h2>Der Plan für die ersten 90 Tage</h2>
+<div class="cards c3">
+<div class="card" style="--i:0"><p class="num">TAG 1–30</p><h3>Fundament</h3><p class="txt">Webseite mit Konfigurator, 4 Branchen-Landingpages, CRM aus Bau-XaaS übernehmen, LinkedIn-Profil schärfen.</p></div>
+<div class="card" style="--i:1"><p class="num">TAG 31–60</p><h3>Erste Mockups</h3><p class="txt">[5] Pilotkunden aus dem Netzwerk, Mockups liefern, Fallbeispiele als Inhalte für Web und Social nutzen.</p></div>
+<div class="card hi" style="--i:2"><p class="num">TAG 61–90</p><h3>Skalieren</h3><p class="txt">Kampagnen je Branche, Mockup-Vorlagen wiederverwenden, erste Partnerschafts-Verträge.</p></div>
+</div>
+<div class="foot"><span>IT-PRESENTS</span><span>Strategie</span></div>
+<aside>Zielwerte in Klammern sind Platzhalter. Hebel: Mockup-Vorlagen pro Branche machen jeden weiteren Kunden schneller und günstiger.</aside>
+</section>
+<section id="abschluss" class="accent">
+<p class="eyebrow" style="color:#0C1650">Nächster Schritt</p>
+<p class="big">Starten Sie mit einem Mockup.</p>
+<p class="lead" style="color:#0C1650; margin-top:40px">In wenigen Tagen sehen Sie Ihre Lösung – danach entscheiden Sie.</p>
+<div class="spacer"></div>
+<p style="font-size:32px; font-weight:600">Dario Cataldo · IT-PRESENTS</p>
+<p style="font-size:28px">[it-presents.ch] · [E-Mail] · [Telefon]</p>
+<aside>Klarer Abschluss mit einem einzigen Call-to-Action. Kontaktdaten ergänzen.</aside>
+</section>
+</body></html>

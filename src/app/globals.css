@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0c1650;
+  --color-navy-2: #16246e;
+  --color-navy-3: #24348c;
+  --color-cyan: #19c3da;
+  --color-cyan-soft: #e3f8fb;
+  --color-teal: #0a6e80;
+  --color-paper: #f4f6fa;
+  --color-ink: #3d4a63;
+  --color-mist: #c3d2ee;
+  --color-line: #dde3ec;
+  /* Tokens wie in Bau-XaaS (shadcn), damit die übernommenen Admin-/CRM-Komponenten passen */
+  --color-background: #f4f6fa;
+  --color-foreground: #0c1650;
+  --color-card: #fbfcfe;
+  --color-border: #dde3ec;
+  --color-secondary: #eef1f6;
+  --color-muted-foreground: #56627a;
+  --color-accent: #0a6e80;
+  --color-primary: #0c1650;
+  --color-primary-foreground: #fbfcfe;
+  --color-destructive: #b42318;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-paper); color: var(--color-navy); }
+
+.container-x { width: 100%; max-width: 1200px; margin: 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+
+.eyebrow { font-family: var(--font-display); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-teal); }
+.on-dark .eyebrow { color: var(--color-cyan); }
+
+.btn { display: inline-flex; align-items: center; gap: .5rem; border-radius: .75rem; padding: .8rem 1.25rem; font-weight: 600; transition: background-color .15s, color .15s, transform .15s; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--color-cyan); color: var(--color-navy); }
+.btn-primary:hover { background: #3fd2e6; }
+.btn-dark { background: var(--color-navy); color: #fbfcfe; }
+.btn-dark:hover { background: var(--color-navy-2); }
+.btn-ghost { border: 1.5px solid currentColor; }
+
+.card { background: #fbfcfe; border: 1px solid var(--color-line); border-radius: 1.25rem; }
+
+:focus-visible { outline: 3px solid var(--color-cyan); outline-offset: 2px; border-radius: 6px; }
