@@ -25,3 +25,10 @@ Jede Anfrage von `/loesung-finden` legt Firma + Person + Anfrage an (gleiche E-M
 
 ## SEO
 Sitemap, robots.txt, llms.txt, Canonicals, Open Graph, JSON-LD (ProfessionalService, Service, FAQPage, BreadcrumbList, Person).
+
+## Lokal mit Datenbank (ohne Docker)
+```
+npm run db     # Terminal 1: lokale Postgres (PGlite), Daten in .lokal-db/, Tabellen beim ersten Start
+npm run dev    # Terminal 2: http://localhost:3000 · CRM: http://localhost:3000/admin
+```
+`.env.local` enthält DATABASE_URL (127.0.0.1:5544), DB_POOL_MAX=1 und das lokale Admin-Passwort.
