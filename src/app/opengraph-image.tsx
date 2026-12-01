@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { MARKE_DATA_URI } from "@/lib/marke";
 
-export const alt = "it.presents – Individuelle Software für Schweizer KMU";
+export const alt = "it-presents – Individuelle Software für Schweizer KMU";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -19,7 +19,7 @@ export default function OgImage() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={MARKE_DATA_URI} width={84} height={84} alt="" />
           <div style={{ display: "flex", fontSize: 52, fontWeight: 700, letterSpacing: -2 }}>
-            it<span style={{ color: "#34E5C4" }}>.</span>presents
+            it<span style={{ color: "#34E5C4" }}>-</span>presents
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>

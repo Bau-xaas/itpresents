@@ -58,7 +58,7 @@ export function Footer() {
         </div>
       </div>
       <p aria-hidden="true" className="font-display pointer-events-none select-none text-center text-[17vw] font-bold leading-[0.8] tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_rgb(255_255_255/0.08)] lg:text-[13rem]">
-        it.presents
+        it-presents
       </p>
       <div className="border-t border-white/10 py-5 text-center text-xs">
         © {new Date().getFullYear()} {SITE.name} · Individuelle Software für Schweizer KMU

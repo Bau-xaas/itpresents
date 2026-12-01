@@ -16,7 +16,7 @@ npm run dev                  # http://localhost:3000
 - Firmendaten, Kontakt, Social: `src/lib/site.ts` (Platzhalter in `[...]` ersetzen – `SITE.ort` steht auch im Fuss der Kampagnen-Mails)
 
 ## Marke & Design (Rebranding Dezember 2026)
-- Marke **it.presents**: Bildmarke «Signal» (Knoten + drei Wellen) in `src/components/Logo.tsx`; als Datei in `src/app/icon.svg` und `public/logo.svg`. Dieselbe Marke als SVG-Text in `src/lib/marke.ts` für das Apple-Icon (`src/app/apple-icon.tsx`, auch Logo in den E-Mails) und das Social-Vorschaubild (`src/app/opengraph-image.tsx`).
+- Marke **it-presents** (wie die Domain it-presents.ch): Bildmarke «Signal» (Knoten + drei Wellen) in `src/components/Logo.tsx`; als Datei in `src/app/icon.svg` und `public/logo.svg`. Dieselbe Marke als SVG-Text in `src/lib/marke.ts` für das Apple-Icon (`src/app/apple-icon.tsx`, auch Logo in den E-Mails) und das Social-Vorschaubild (`src/app/opengraph-image.tsx`).
 - Farben und Schriften: `src/app/globals.css` (Midnight `#0A0F1F`, Mint `#34E5C4`, Violett `#8B7CFF`). Die Token-Namen `navy`/`cyan`/`teal` sind geblieben, damit alle Seiten automatisch mitziehen. Schriften (Bricolage Grotesque, Geist, Instrument Serif) in `src/app/layout.tsx`.
 - Animationen: `src/components/motion.tsx` (motion + lenis: Einblenden, Wort-Titel, Zähler, Kippen, Scroll-Linie, Maus-Lichtkegel über die Klasse `.spotlight`). «Weniger Bewegung» im System wird respektiert.
 - Hero-Grafik: `src/components/HeroHub.tsx` · Produkt-Mockups statt Stockfotos: `src/components/Mockups.tsx` (Beispieldaten).

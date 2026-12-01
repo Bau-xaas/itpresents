@@ -303,7 +303,7 @@ export default function Home() {
             {[
               { k: "Branchenwissen", v: "Banken, Energie, Beratung, Bau und Immobilien – aus eigener Praxis.", n: "01" },
               { k: "Service Management", v: "SLAs, KPIs, Release- und Change-Management für stabile Systeme.", n: "02" },
-              { k: "Eigene Plattformen", v: "Bau-XaaS und Tipbetween: entwickelt, betrieben, mit CRM und Zahlungen.", n: "03" },
+              { k: "Eigene Plattformen", v: "Bau-XaaS: entwickelt, betrieben, mit CRM und Zahlungen.", n: "03" },
             ].map((x) => (
               <StaggerItem as="div" key={x.k} className="glass spotlight flex gap-5 rounded-3xl p-6">
                 <span className="font-display text-3xl font-bold text-gradient">{x.n}</span>

@@ -1,7 +1,7 @@
 import { placeZuLead, type GooglePlace, type LeadKandidat } from "@/lib/crm";
 
 // Google Places API (New), Text Search -- gleiche Abfrage wie im
-// Tipbetween-CRM (web/app/api/crm/places-search/route.ts). Telefon, Website
+// Bau-XaaS-CRM (web/app/api/crm/places-search/route.ts). Telefon, Website
 // und Bewertung in der Feldmaske machen daraus die Stufe "Text Search
 // Enterprise" (rund 1'000 Abfragen pro Monat gratis, danach kostenpflichtig);
 // jede Abfrage wird deshalb in crm_places_abrufe mitgezaehlt.

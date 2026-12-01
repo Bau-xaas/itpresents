@@ -29,7 +29,7 @@ export function Logo({ className = "", dunkel = true }: { className?: string; du
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <LogoMark className="h-8 w-8" />
       <span className={`font-display text-[1.35rem] font-bold leading-none tracking-[-0.04em] ${dunkel ? "text-white" : "text-navy"}`}>
-        it<span className={dunkel ? "text-cyan" : "text-teal"}>.</span>presents
+        it<span className={dunkel ? "text-cyan" : "text-teal"}>-</span>presents
       </span>
     </span>
   );
