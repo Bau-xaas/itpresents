@@ -29,6 +29,13 @@ npm run dev                  # http://localhost:3000
 Pipeline: neu → kontaktiert → nachfassen → Mockup angefragt → Mockup geliefert → Analyse → Projekt → Partner (Betrieb) / kein Interesse.
 Jede Anfrage von `/loesung-finden` legt Firma + Person + Anfrage an (gleiche E-Mail oder gleicher Firmenname → bestehende Firma), mit Herkunft (utm, LinkedIn, Suche, KI-Suche).
 
+## Vercel (Testseite)
+- Live: https://itpresents.vercel.app – Projekt `itpresents` im Team BAUXAAS, mit GitHub `main` verbunden (jeder Push = neues Deployment).
+- Gesetzt: `NEXT_PUBLIC_SITE_URL`, `ADMIN_PASSWORT`, `ADMIN_SESSION_SECRET`, `ABMELDE_SECRET`, `CRON_SECRET`, `TESTSEITE=1` (sperrt Suchmaschinen aus).
+- Noch offen: `DATABASE_URL` (ohne Datenbank funktionieren Anfragen und CRM online nicht).
+- Für die echte Seite: eigenes Team (Pro), Projekt transferieren, Domain it-presents.ch verbinden, `TESTSEITE` entfernen und `NEXT_PUBLIC_SITE_URL=https://it-presents.ch` setzen.
+- CLI: `vercel env ls --scope bauxaas`, `vercel deploy --prod --scope bauxaas`.
+
 ## SEO
 Sitemap, robots.txt, llms.txt, Canonicals, Open Graph, JSON-LD (ProfessionalService, Service, FAQPage, BreadcrumbList, Person).
 
