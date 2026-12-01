@@ -15,6 +15,12 @@ npm run dev                  # http://localhost:3000
 - Lösungen: `src/lib/loesungen.ts` · Apps: `src/app/(site)/apps/page.tsx`
 - Firmendaten, Kontakt, Social: `src/lib/site.ts` (Platzhalter in `[...]` ersetzen – `SITE.ort` steht auch im Fuss der Kampagnen-Mails)
 
+## Marke & Design (Rebranding Dezember 2026)
+- Marke **it.presents**: Bildmarke «Signal» (Knoten + drei Wellen) in `src/components/Logo.tsx`; als Datei in `src/app/icon.svg` und `public/logo.svg`. Dieselbe Marke als SVG-Text in `src/lib/marke.ts` für das Apple-Icon (`src/app/apple-icon.tsx`, auch Logo in den E-Mails) und das Social-Vorschaubild (`src/app/opengraph-image.tsx`).
+- Farben und Schriften: `src/app/globals.css` (Midnight `#0A0F1F`, Mint `#34E5C4`, Violett `#8B7CFF`). Die Token-Namen `navy`/`cyan`/`teal` sind geblieben, damit alle Seiten automatisch mitziehen. Schriften (Bricolage Grotesque, Geist, Instrument Serif) in `src/app/layout.tsx`.
+- Animationen: `src/components/motion.tsx` (motion + lenis: Einblenden, Wort-Titel, Zähler, Kippen, Scroll-Linie, Maus-Lichtkegel über die Klasse `.spotlight`). «Weniger Bewegung» im System wird respektiert.
+- Hero-Grafik: `src/components/HeroHub.tsx` · Produkt-Mockups statt Stockfotos: `src/components/Mockups.tsx` (Beispieldaten).
+
 ## CRM (`/admin`) – nach dem Vorbild Bau-XaaS
 1. `db/001-crm.sql` einmal im Supabase SQL Editor ausführen.
 2. In Vercel setzen: `DATABASE_URL`, `ADMIN_PASSWORT`, `ADMIN_SESSION_SECRET` (≥ 32 Zeichen), optional `GOOGLE_PLACES_API_KEY`, `RESEND_API_KEY`, `ANFRAGE_EMPFAENGER`, für Kampagnen `RESEND_KAMPAGNEN_API_KEY`, `KAMPAGNEN_ABSENDER`, `ABMELDE_SECRET`, `CRON_SECRET`.
