@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     description: SITE.beschreibung,
   },
   twitter: { card: "summary_large_image" },
-  robots: { index: true, follow: true },
+  robots: process.env.TESTSEITE === "1" ? { index: false, follow: false } : { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
