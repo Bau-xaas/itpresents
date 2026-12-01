@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
+const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["italic", "normal"], variable: "--font-instrument", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -21,16 +22,14 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     title: `${SITE.name} – Individuelle Software für Schweizer KMU`,
     description: SITE.beschreibung,
-    images: [{ url: "/og.png", width: 1250, height: 1250, alt: SITE.name }],
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
-  icons: { icon: "/icon.png", apple: "/icon.png" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de-CH" className={`${inter.variable} ${grotesk.variable}`}>
+    <html lang="de-CH" className={`${geist.variable} ${bricolage.variable} ${instrument.variable}`}>
       <body className="font-sans antialiased">
         <JsonLd
           data={{
@@ -38,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             "@type": "ProfessionalService",
             name: SITE.name,
             url: SITE.url,
-            logo: `${SITE.url}/icon.png`,
+            logo: `${SITE.url}/logo.svg`,
             description: SITE.beschreibung,
             founder: { "@type": "Person", name: SITE.inhaber },
             areaServed: { "@type": "Country", name: "Schweiz" },

@@ -1,47 +1,124 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
+/*
+  IT-PRESENTS Markenfarben (Rebranding 2026)
+  navy  = Midnight (Grundfarbe, dunkle Flächen)
+  cyan  = Signal-Mint (Akzent, Buttons, Hervorhebungen)
+  violet = zweiter Akzent für Verläufe
+  Die Token-Namen sind geblieben, damit alle Seiten automatisch das neue Design erhalten.
+*/
 @theme {
-  --color-navy: #0c1650;
-  --color-navy-2: #16246e;
-  --color-navy-3: #24348c;
-  --color-cyan: #19c3da;
-  --color-cyan-soft: #e3f8fb;
-  --color-teal: #0a6e80;
-  --color-paper: #f4f6fa;
-  --color-ink: #3d4a63;
-  --color-mist: #c3d2ee;
-  --color-line: #dde3ec;
+  --color-navy: #0a0f1f;
+  --color-navy-2: #121a33;
+  --color-navy-3: #1c2747;
+  --color-cyan: #34e5c4;
+  --color-cyan-soft: #e3faf4;
+  --color-teal: #0a7a69;
+  --color-violet: #8b7cff;
+  --color-violet-soft: #efedff;
+  --color-paper: #f7f6f1;
+  --color-ink: #4b5266;
+  --color-mist: #a6afc6;
+  --color-line: #e6e3da;
   /* Tokens wie in Bau-XaaS (shadcn), damit die übernommenen Admin-/CRM-Komponenten passen */
-  --color-background: #f4f6fa;
-  --color-foreground: #0c1650;
-  --color-card: #fbfcfe;
-  --color-border: #dde3ec;
-  --color-secondary: #eef1f6;
-  --color-muted-foreground: #56627a;
-  --color-accent: #0a6e80;
-  --color-primary: #0c1650;
-  --color-primary-foreground: #fbfcfe;
+  --color-background: #f7f6f1;
+  --color-foreground: #0a0f1f;
+  --color-card: #ffffff;
+  --color-border: #e6e3da;
+  --color-secondary: #efede6;
+  --color-muted-foreground: #5a6177;
+  --color-accent: #0a7a69;
+  --color-primary: #0a0f1f;
+  --color-primary-foreground: #ffffff;
   --color-destructive: #b42318;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee-rev: marquee 46s linear infinite reverse;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-aurora: aurora 18s ease-in-out infinite alternate;
+  --animate-pulse-ring: pulse-ring 2.6s cubic-bezier(.2,.7,.3,1) infinite;
+
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes aurora {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(4%, -3%, 0) scale(1.08); }
+    100% { transform: translate3d(-3%, 4%, 0) scale(.96); }
+  }
+  --animate-orbit: orbit 80s linear infinite;
+  --animate-orbit-rev: orbit 80s linear infinite reverse;
+  --animate-flow: flow 2.4s ease-in-out infinite;
+  @keyframes flow { from { transform: translateX(-100%); } to { transform: translateX(220%); } }
+  @keyframes orbit { to { transform: rotate(360deg); } }
+  @keyframes pulse-ring { 0% { transform: scale(.6); opacity: .7; } 100% { transform: scale(1.8); opacity: 0; } }
 }
 
-html { scroll-behavior: smooth; }
 body { background: var(--color-paper); color: var(--color-navy); }
+::selection { background: var(--color-cyan); color: var(--color-navy); }
 
-.container-x { width: 100%; max-width: 1200px; margin: 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+.container-x { width: 100%; max-width: 1240px; margin: 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
 
-.eyebrow { font-family: var(--font-display); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-teal); }
+h1, h2, h3, .font-display { letter-spacing: -0.025em; }
+
+.eyebrow { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-teal); }
+.eyebrow::before { content: ""; width: .45rem; height: .45rem; border-radius: 999px; background: currentColor; box-shadow: 0 0 0 4px color-mix(in oklab, currentColor 18%, transparent); }
 .on-dark .eyebrow { color: var(--color-cyan); }
 
-.btn { display: inline-flex; align-items: center; gap: .5rem; border-radius: .75rem; padding: .8rem 1.25rem; font-weight: 600; transition: background-color .15s, color .15s, transform .15s; }
-.btn:hover { transform: translateY(-1px); }
-.btn-primary { background: var(--color-cyan); color: var(--color-navy); }
-.btn-primary:hover { background: #3fd2e6; }
-.btn-dark { background: var(--color-navy); color: #fbfcfe; }
-.btn-dark:hover { background: var(--color-navy-2); }
-.btn-ghost { border: 1.5px solid currentColor; }
+/* Serif-Akzent für einzelne Wörter in Titeln */
+.accent-serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+.text-gradient { background: linear-gradient(100deg, var(--color-cyan) 10%, #9be7ff 45%, var(--color-violet) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.text-gradient-dark { background: linear-gradient(100deg, var(--color-teal) 0%, #4f46e5 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-.card { background: #fbfcfe; border: 1px solid var(--color-line); border-radius: 1.25rem; }
+/* Buttons */
+.btn { position: relative; display: inline-flex; align-items: center; gap: .5rem; border-radius: 999px; padding: .8rem 1.35rem; font-weight: 600; transition: background-color .2s, color .2s, transform .2s, box-shadow .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.btn-primary { background: var(--color-cyan); color: var(--color-navy); box-shadow: 0 10px 30px -10px color-mix(in oklab, var(--color-cyan) 70%, transparent); }
+.btn-primary:hover { background: #5cf0d4; box-shadow: 0 14px 40px -10px color-mix(in oklab, var(--color-cyan) 85%, transparent); }
+.btn-dark { background: var(--color-navy); color: #fff; }
+.btn-dark:hover { background: var(--color-navy-3); }
+.btn-ghost { border: 1.5px solid color-mix(in oklab, currentColor 35%, transparent); }
+.btn-ghost:hover { border-color: currentColor; }
+
+.card { position: relative; background: #fff; border: 1px solid var(--color-line); border-radius: 1.5rem; }
+
+/* Lichtkegel, der der Maus folgt (Koordinaten setzt SmoothScroll) */
+.spotlight { position: relative; isolation: isolate; overflow: hidden; }
+.spotlight::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--color-cyan) 22%, transparent), transparent 60%);
+}
+.spotlight:hover::after { opacity: 1; }
+
+/* Dunkle Bereiche erhalten automatisch Leuchtflächen und ein feines Raster */
+section.on-dark { position: relative; isolation: isolate; overflow: hidden; }
+section.on-dark::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 85% 0%, color-mix(in oklab, var(--color-violet) 28%, transparent), transparent 70%),
+    radial-gradient(50% 45% at 0% 100%, color-mix(in oklab, var(--color-cyan) 16%, transparent), transparent 70%);
+}
+section.on-dark::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
+  background-image: linear-gradient(rgb(255 255 255 / .045) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 80%);
+}
+
+/* Platz für den schwebenden Header */
+.site-main > section.on-dark:first-of-type { padding-top: 5rem; }
+.site-main:not(:has(> section.on-dark:first-of-type)) { padding-top: 5.5rem; }
+
+.glass { background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .1); backdrop-filter: blur(14px); }
+
+.mask-fade-x { mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 
 :focus-visible { outline: 3px solid var(--color-cyan); outline-offset: 2px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}

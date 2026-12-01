@@ -1,0 +1,4 @@
+// Bildmarke als SVG-Text für generierte Bilder (OG-Bild, Apple-Icon, E-Mail-Logo)
+export const MARKE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><defs><linearGradient id="g" x1="4" y1="34" x2="36" y2="6" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#34E5C4"/><stop offset="1" stop-color="#8B7CFF"/></linearGradient></defs><circle cx="12" cy="20" r="5" fill="url(#g)"/><path d="M19.1 13.2a10 10 0 0 1 0 13.6" stroke="url(#g)" stroke-width="3.2" stroke-linecap="round"/><path d="M23.6 9a16 16 0 0 1 0 22" stroke="url(#g)" stroke-width="3.2" stroke-linecap="round" opacity=".8"/><path d="M28.1 4.8a22 22 0 0 1 0 30.4" stroke="url(#g)" stroke-width="3.2" stroke-linecap="round" opacity=".55"/></svg>`;
+
+export const MARKE_DATA_URI = `data:image/svg+xml;base64,${Buffer.from(MARKE_SVG).toString("base64")}`;

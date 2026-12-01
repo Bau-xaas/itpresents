@@ -64,7 +64,7 @@ export async function sendeMail(params: {
 export const MARKE_NAVY = "#0c1650";
 export const MARKE_CYAN = "#19c3da";
 export const MARKE_TEAL = "#0a6e80";
-export const LOGO_URL = `${SITE.url}/icon.png`;
+export const LOGO_URL = `${SITE.url}/apple-icon`;
 
 // Gemeinsamer Rahmen für Systemmails (z.B. Warnungen an den Inhaber).
 export function mailRahmen(inhalt: string): string {

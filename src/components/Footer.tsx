@@ -3,14 +3,16 @@ import { SITE } from "@/lib/site";
 import { BRANCHEN } from "@/lib/branchen";
 import { LOESUNGEN } from "@/lib/loesungen";
 import { LinkedInIcon } from "./Icon";
+import { Logo } from "./Logo";
 
 export function Footer() {
   return (
-    <footer className="on-dark bg-navy text-mist">
-      <div className="container-x grid gap-10 py-14 md:grid-cols-4">
+    <footer className="on-dark relative overflow-hidden bg-navy text-mist">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan/50 to-transparent" />
+      <div className="container-x grid gap-10 pb-10 pt-20 md:grid-cols-4">
         <div className="space-y-3">
-          <p className="font-display text-lg font-bold text-white">{SITE.name}</p>
-          <p className="text-sm">{SITE.claim}</p>
+          <Logo />
+          <p className="max-w-xs text-sm">{SITE.claim}</p>
           <p className="text-sm">
             {SITE.inhaber}
             <br />
@@ -55,6 +57,9 @@ export function Footer() {
           </ul>
         </div>
       </div>
+      <p aria-hidden="true" className="font-display pointer-events-none select-none text-center text-[17vw] font-bold leading-[0.8] tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_rgb(255_255_255/0.08)] lg:text-[13rem]">
+        it.presents
+      </p>
       <div className="border-t border-white/10 py-5 text-center text-xs">
         © {new Date().getFullYear()} {SITE.name} · Individuelle Software für Schweizer KMU
       </div>
