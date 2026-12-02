@@ -122,3 +122,27 @@ section.on-dark::after {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* Ratgeber-Artikel (aus Markdown) */
+.artikel { color: var(--color-ink); font-size: 1.125rem; line-height: 1.8; }
+.artikel > * + * { margin-top: 1.25em; }
+.artikel h2 { font-family: var(--font-display); color: var(--color-navy); font-size: 1.85rem; line-height: 1.15; font-weight: 700; margin-top: 2.2em; scroll-margin-top: 6rem; }
+.artikel h3 { font-family: var(--font-display); color: var(--color-navy); font-size: 1.3rem; line-height: 1.25; font-weight: 700; margin-top: 1.8em; scroll-margin-top: 6rem; }
+.artikel strong { color: var(--color-navy); font-weight: 600; }
+.artikel a { color: var(--color-teal); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.artikel a:hover { color: var(--color-navy); }
+.artikel ul, .artikel ol { padding-left: 1.4em; }
+.artikel ul { list-style: none; }
+.artikel ul > li { position: relative; }
+.artikel ul > li::before { content: ""; position: absolute; left: -1.1em; top: .72em; width: .45em; height: .45em; border-radius: 999px; background: var(--color-cyan); box-shadow: 0 0 0 3px var(--color-cyan-soft); }
+.artikel ol { list-style: decimal; }
+.artikel ol > li::marker { font-family: var(--font-display); font-weight: 700; color: var(--color-teal); }
+.artikel li + li { margin-top: .45em; }
+.artikel blockquote { border-left: 3px solid var(--color-cyan); background: #fff; border-radius: 0 1rem 1rem 0; padding: 1rem 1.25rem; color: var(--color-navy); font-family: var(--font-serif); font-style: italic; font-size: 1.35rem; line-height: 1.5; }
+.artikel blockquote p { margin: 0; }
+.artikel hr { border: 0; height: 1px; background: var(--color-line); margin: 2.5em 0; }
+.artikel code { background: var(--color-secondary); border-radius: .35rem; padding: .1em .35em; font-size: .9em; }
+.artikel table { width: 100%; border-collapse: collapse; font-size: 1rem; background: #fff; border-radius: 1rem; overflow: hidden; border: 1px solid var(--color-line); }
+.artikel th { background: var(--color-navy); color: #fff; text-align: left; font-family: var(--font-display); font-weight: 600; }
+.artikel th, .artikel td { padding: .75rem 1rem; vertical-align: top; }
+.artikel tr + tr td { border-top: 1px solid var(--color-line); }

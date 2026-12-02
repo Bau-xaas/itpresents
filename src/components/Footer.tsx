@@ -50,6 +50,7 @@ export function Footer() {
           <ul className="space-y-1.5 text-sm">
             <li><Link className="hover:text-white" href="/apps">Apps für iOS &amp; Android</Link></li>
             <li><Link className="hover:text-white" href="/vorgehen">Vorgehen &amp; Lieferung</Link></li>
+            <li><Link className="hover:text-white" href="/ratgeber">Ratgeber</Link></li>
             <li><Link className="hover:text-white" href="/ueber-uns">Über uns</Link></li>
             <li><Link className="hover:text-white" href="/loesung-finden">Mockup anfragen</Link></li>
             <li><Link className="hover:text-white" href="/impressum">Impressum</Link></li>

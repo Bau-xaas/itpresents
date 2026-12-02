@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CalendarCheck, FileSearch, Gauge, MapPin, Sparkles, Users } from "lucide-react";
 import { BRANCHEN } from "@/lib/branchen";
+import { alleArtikel } from "@/lib/ratgeber";
+import { ArtikelKarte } from "@/components/ArtikelKarte";
 import { Abschnitt, Ablauf, BranchenGrid, Faq, Liefermodell } from "@/components/Bausteine";
 import { CtaBand } from "@/components/CtaBand";
 import { HeroHub } from "@/components/HeroHub";
@@ -316,6 +318,29 @@ export default function Home() {
           </Stagger>
         </div>
       </section>
+
+      {alleArtikel().length > 0 && (
+        <section className="container-x pt-20 md:pt-28">
+          <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="eyebrow">Ratgeber</p>
+              <h2 className="font-display mt-3 max-w-2xl text-4xl font-bold leading-[1.05] md:text-5xl">
+                Wissen, das Ihnen <span className="accent-serif text-gradient-dark">Geld spart</span>.
+              </h2>
+            </div>
+            <Link href="/ratgeber" className="btn btn-dark self-start md:self-auto">
+              Zum Ratgeber <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </Reveal>
+          <Stagger as="div" className="mt-10 grid gap-4 md:grid-cols-3">
+            {alleArtikel().slice(0, 3).map((a) => (
+              <StaggerItem as="div" key={a.slug}>
+                <ArtikelKarte a={a} />
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </section>
+      )}
 
       <Abschnitt eyebrow="Häufige Fragen" titel="Gut zu wissen">
         <Faq />

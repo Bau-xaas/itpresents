@@ -13,6 +13,7 @@ npm run dev                  # http://localhost:3000
 - Branchen: `src/lib/branchen.ts` (jede Branche = SEO-Seite `/branchen/<slug>` und CRM-Segment)
 - Google-Suchbegriff je Branche für den CRM-Import: `GOOGLE_SUCHE` in `src/lib/crm.ts`
 - Lösungen: `src/lib/loesungen.ts` · Apps: `src/app/(site)/apps/page.tsx`
+- Ratgeber (Blog): eine Markdown-Datei pro Artikel in `content/ratgeber/` – Anleitung in `content/ratgeber/README.md`. Erscheint automatisch unter `/ratgeber`, auf der Startseite, in Sitemap und llms.txt.
 - Firmendaten, Kontakt, Social: `src/lib/site.ts` (Platzhalter in `[...]` ersetzen – `SITE.ort` steht auch im Fuss der Kampagnen-Mails)
 
 ## Marke & Design (Rebranding Dezember 2026)
